@@ -61,3 +61,44 @@ def answer_coverage(
         "missing_facts": missing_facts,
         "total_facts": len(answer_key),
     }
+
+def generated_answer_coverage(
+    answer: str,
+    answer_key: list[str],
+) -> dict:
+    """Measure expected-fact keyword coverage in a generated answer."""
+
+    if not isinstance(answer, str):
+        raise TypeError("Answer must be a string.")
+
+    if not answer_key:
+        raise ValueError("Answer key cannot be empty.")
+
+    answer_keywords = extract_keywords(answer)
+
+    matched_facts = []
+    missing_facts = []
+
+    for fact in answer_key:
+        expected_keywords = extract_keywords(fact)
+
+        matched_keywords = expected_keywords & answer_keywords
+        missing_keywords = expected_keywords - answer_keywords
+
+        if expected_keywords and not missing_keywords:
+            matched_facts.append(fact)
+        else:
+            missing_facts.append({
+                "fact": fact,
+                "matched_keywords": sorted(matched_keywords),
+                "missing_keywords": sorted(missing_keywords),
+            })
+
+    coverage = len(matched_facts) / len(answer_key)
+
+    return {
+        "coverage": coverage,
+        "matched_facts": matched_facts,
+        "missing_facts": missing_facts,
+        "total_facts": len(answer_key),
+    }

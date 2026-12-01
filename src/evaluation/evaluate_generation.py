@@ -1,0 +1,111 @@
+import json
+from pathlib import Path
+
+from src.generation.pipeline import RAGGenerationPipeline
+from src.evaluation.answer_metrics import generated_answer_coverage
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+QUESTIONS_FILE = PROJECT_ROOT / "data" / "eval" / "questions.json"
+RESULTS_FILE = (
+    PROJECT_ROOT / "evals" / "results" / "generation_results.json"
+)
+
+
+def evaluate_generation(limit: int | None = None) -> dict:
+    with QUESTIONS_FILE.open("r", encoding="utf-8") as file:
+        dataset = json.load(file)
+
+    questions = dataset["questions"]
+    if limit is not None:
+        if limit < 1:
+            raise ValueError("Limit must be at least 1.")
+
+        questions = questions[:limit]
+        
+    if not questions:
+        raise ValueError("Evaluation dataset cannot be empty.")
+
+    pipeline = RAGGenerationPipeline()
+
+    evaluation_results = []
+
+    for question in questions:
+        print(f"\nEvaluating {question['id']}")
+
+        result = pipeline.answer(question["question"])
+
+        answer_evaluation = generated_answer_coverage(
+            result["answer"],
+            question["answer_key"],
+        )
+
+        evaluation_results.append({
+            "id": question["id"],
+            "question": question["question"],
+            "answer": result["answer"],
+            "provider": result["provider"],
+            "answer_coverage": answer_evaluation["coverage"],
+            "matched_facts": answer_evaluation["matched_facts"],
+            "missing_facts": answer_evaluation["missing_facts"],
+            "citation_validation": result["citation_validation"],
+            "retrieved_sources": [
+                chunk["source"]
+                for chunk in result["retrieved_chunks"]
+            ],
+        })
+
+        print(f"Provider: {result['provider']}")
+        print(
+            f"Answer coverage: "
+            f"{answer_evaluation['coverage']:.2%}"
+        )
+        print(
+            f"Citations valid: "
+            f"{result['citation_validation']['is_valid']}"
+        )
+
+    total_questions = len(evaluation_results)
+
+    average_coverage = sum(
+        result["answer_coverage"]
+        for result in evaluation_results
+    ) / total_questions
+
+    citation_valid_count = sum(
+        result["citation_validation"]["is_valid"]
+        for result in evaluation_results
+    )
+
+    output = {
+        "metrics": {
+            "total_questions": total_questions,
+            "average_generated_answer_coverage": average_coverage,
+            "valid_citation_questions": citation_valid_count,
+            "citation_validity_rate": (
+                citation_valid_count / total_questions
+            ),
+        },
+        "results": evaluation_results,
+    }
+
+    RESULTS_FILE.parent.mkdir(parents=True, exist_ok=True)
+
+    with RESULTS_FILE.open("w", encoding="utf-8") as file:
+        json.dump(output, file, indent=2, ensure_ascii=False)
+
+    print("\nGeneration Evaluation")
+    print("---------------------")
+    print(f"Questions: {total_questions}")
+    print(f"Average answer coverage: {average_coverage:.2%}")
+    print(
+        f"Citation validity: "
+        f"{citation_valid_count}/{total_questions}"
+    )
+    print(f"Results saved to: {RESULTS_FILE}")
+
+    return output
+
+
+if __name__ == "__main__":
+    evaluate_generation()
