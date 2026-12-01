@@ -22,7 +22,7 @@ def evaluate_generation(limit: int | None = None) -> dict:
             raise ValueError("Limit must be at least 1.")
 
         questions = questions[:limit]
-        
+
     if not questions:
         raise ValueError("Evaluation dataset cannot be empty.")
 
@@ -49,8 +49,13 @@ def evaluate_generation(limit: int | None = None) -> dict:
             "matched_facts": answer_evaluation["matched_facts"],
             "missing_facts": answer_evaluation["missing_facts"],
             "citation_validation": result["citation_validation"],
-            "retrieved_sources": [
-                chunk["source"]
+            "retrieved_chunks": [
+                {
+                    "source": chunk["source"],
+                    "chunk_index": chunk["chunk_index"],
+                    "score": chunk["score"],
+                    "content": chunk["content"],
+                }
                 for chunk in result["retrieved_chunks"]
             ],
         })
