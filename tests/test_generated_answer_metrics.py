@@ -56,6 +56,41 @@ class TestGeneratedAnswerCoverage(unittest.TestCase):
         with self.assertRaises(TypeError):
             generated_answer_coverage(None, ["Expected fact"])
 
+    
+    def test_handles_contractions(self):
+        answer = "Terraform doesn't execute changes."
+
+        answer_key = [
+            "Terraform does not execute changes"
+        ]
+
+        result = generated_answer_coverage(answer, answer_key)
+
+        self.assertEqual(result["coverage"], 1.0)
+
+    def test_preserves_negation_with_opposite_meaning(self):
+        answer = "Terraform executes the changes."
+
+        answer_key = [
+            "Terraform does not execute the changes"
+        ]
+
+        result = generated_answer_coverage(answer, answer_key)
+
+        self.assertEqual(result["coverage"], 0.0)
+
+    def test_normalizes_word_forms(self):
+        answer = "The container is storing important data."
+
+        answer_key = [
+            "The container stores important data"
+        ]
+
+        result = generated_answer_coverage(answer, answer_key)
+
+        self.assertEqual(result["coverage"], 1.0)
+
+
 
 if __name__ == "__main__":
     unittest.main()
