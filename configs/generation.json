@@ -12,8 +12,8 @@
   "hosted": {
     "enabled": true,
     "provider": "openai_compatible",
-    "base_url": "",
-    "model": "",
+    "base_url": "https://api.groq.com/openai/v1",
+    "model": "qwen/qwen3.8-27b",
     "api_key_env": "RAG_HOSTED_API_KEY",
     "timeout": 60
   },

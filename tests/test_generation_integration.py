@@ -6,9 +6,15 @@ from src.generation import GenerationRouter, OllamaGenerator, HostedGenerator
 
 
 class MockGenerator:
-    def __init__(self, answer, available=True):
+    def __init__(
+        self,
+        answer,
+        available=True,
+        provider_name="mock",
+    ):
         self.answer = answer
         self.available = available
+        self.provider_name = provider_name
 
     def is_available(self):
         return self.available
@@ -56,8 +62,14 @@ class TestGenerationIntegration(unittest.TestCase):
         mock_hosted.assert_called_once()
 
     def test_router_uses_local_adapter(self):
-        local = MockGenerator("Local answer")
-        hosted = MockGenerator("Hosted answer")
+        local = MockGenerator(
+            "Local answer",
+            provider_name="ollama",
+        )
+        hosted = MockGenerator(
+            "Hosted answer",
+            provider_name="hosted",
+        )
 
         router = GenerationRouter(
             self.config,
@@ -70,10 +82,18 @@ class TestGenerationIntegration(unittest.TestCase):
         ])
 
         self.assertEqual(answer, "Local answer")
+        self.assertEqual(router.last_provider, "ollama")
 
     def test_router_falls_back_to_hosted_adapter(self):
-        local = MockGenerator("Local answer", available=False)
-        hosted = MockGenerator("Hosted answer")
+        local = MockGenerator(
+            "Local answer",
+            available=False,
+            provider_name="ollama",
+        )
+        hosted = MockGenerator(
+            "Hosted answer",
+            provider_name="hosted",
+        )
 
         router = GenerationRouter(
             self.config,
@@ -86,6 +106,7 @@ class TestGenerationIntegration(unittest.TestCase):
         ])
 
         self.assertEqual(answer, "Hosted answer")
+        self.assertEqual(router.last_provider, "hosted")
 
 
 if __name__ == "__main__":

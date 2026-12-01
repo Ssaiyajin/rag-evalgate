@@ -57,6 +57,7 @@ class TestOllamaGenerator(unittest.TestCase):
         self.assertEqual(answer, "Docker uses containers.")
 
         request = mock_urlopen.call_args.args[0]
+
         self.assertEqual(
             request.full_url,
             "http://localhost:11434/api/chat",

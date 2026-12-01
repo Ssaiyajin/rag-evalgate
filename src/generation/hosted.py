@@ -51,8 +51,8 @@ class HostedGenerator(BaseGenerator):
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",
+            "User-Agent": "rag-evalgate/1.0",
         }
-
         api_key = os.getenv(self.api_key_env)
 
         if api_key:

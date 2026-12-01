@@ -14,7 +14,7 @@ class GenerationRouter:
         hosted_generator: BaseGenerator | None = None,
     ):
         self.config = config
-
+        self.last_provider = None
         if config["local"]["enabled"] and local_generator is None:
             local_config = config["local"]
 
@@ -52,10 +52,13 @@ class GenerationRouter:
         if not messages:
             raise ValueError("Messages cannot be empty.")
 
+        self.last_provider = None
         provider = self.config["provider"]
 
         if provider == "hosted":
-            return self.hosted_generator.generate(messages)
+            answer = self.hosted_generator.generate(messages)
+            self.last_provider = self.hosted_generator.provider_name
+            return answer
 
         if provider == "local":
             return self._generate_local(messages, allow_fallback=False)
@@ -67,10 +70,12 @@ class GenerationRouter:
                     allow_fallback=self.config["fallback_to_hosted"],
                 )
 
-            return self.hosted_generator.generate(messages)
+            answer = self.hosted_generator.generate(messages)
+            self.last_provider = self.hosted_generator.provider_name
+            return answer
 
         raise ValueError(f"Unsupported provider: {provider}")
-
+    
     def _generate_local(
         self,
         messages: list[dict],
@@ -93,7 +98,9 @@ class GenerationRouter:
             )
 
         try:
-            return local.generate(messages)
+            answer = local.generate(messages)
+            self.last_provider = local.provider_name
+            return answer
         except Exception as error:
             return self._fallback_or_raise(
                 messages,
@@ -110,4 +117,6 @@ class GenerationRouter:
         if not allow_fallback:
             raise RuntimeError(reason)
 
-        return self.hosted_generator.generate(messages)
+        answer = self.hosted_generator.generate(messages)
+        self.last_provider = self.hosted_generator.provider_name
+        return answer

@@ -61,9 +61,15 @@ class TestHostedGenerator(unittest.TestCase):
         self.assertEqual(answer, "Docker uses containers.")
 
         request = mock_urlopen.call_args.args[0]
+
         self.assertEqual(
             request.full_url,
             "https://example.com/v1/chat/completions",
+        )
+
+        self.assertEqual(
+            request.get_header("User-agent"),
+            "rag-evalgate/1.0",
         )
 
     @patch("src.generation.hosted.urlopen")
