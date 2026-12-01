@@ -53,7 +53,7 @@ def evaluate_answers() -> dict:
                     "score": result["score"],
                     "content": result["content"],
                 }
-                for result in results
+                for result in retrieved_chunks
             ],
         })
 
