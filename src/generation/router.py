@@ -1,6 +1,7 @@
 
 from .base import BaseGenerator
 from .hosted import HostedGenerator
+from .local import OllamaGenerator
 
 
 class GenerationRouter:
@@ -13,6 +14,21 @@ class GenerationRouter:
         hosted_generator: BaseGenerator | None = None,
     ):
         self.config = config
+
+        if config["local"]["enabled"] and local_generator is None:
+            local_config = config["local"]
+
+            if local_config["provider"] == "ollama":
+                local_generator = OllamaGenerator(
+                    base_url=local_config["base_url"],
+                    model=local_config["model"],
+                    timeout=local_config.get("timeout", 120),
+                )
+            else:
+                raise ValueError(
+                    f"Unsupported local provider: "
+                    f"{local_config['provider']}"
+                )
 
         if hosted_generator is None:
             hosted_config = config["hosted"]
@@ -29,8 +45,8 @@ class GenerationRouter:
                 timeout=hosted_config.get("timeout", 60),
             )
 
-        self.hosted_generator = hosted_generator
         self.local_generator = local_generator
+        self.hosted_generator = hosted_generator
 
     def generate(self, messages: list[dict]) -> str:
         if not messages:
