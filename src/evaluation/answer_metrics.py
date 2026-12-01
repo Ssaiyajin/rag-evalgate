@@ -1,16 +1,23 @@
 
 import re
+from nltk.stem import PorterStemmer
+
+stemmer = PorterStemmer()
 
 STOP_WORDS = {
     "are", "is", "the", "a", "an", "at", "of", "in",
-    "to", "and", "with", "on", "for", "by"
+    "to", "and", "with", "on", "for", "by",
+    "does", "do", "did", "itself", "they", "them",
+    "that", "this", "these", "those", "use", "using"
 }
 
 
 def extract_keywords(text: str) -> set[str]:
     words = re.findall(r"\b[a-z0-9]+\b", text.lower())
+
     return {
-        word for word in words
+        stemmer.stem(word)
+        for word in words
         if word not in STOP_WORDS
     }
 
@@ -34,17 +41,15 @@ def answer_coverage(
 
     for fact in answer_key:
         expected_keywords = extract_keywords(fact)
-
         matched_keywords = expected_keywords & retrieved_keywords
+        missing_keywords = expected_keywords - retrieved_keywords
 
-        if expected_keywords.issubset(retrieved_keywords):
+        if expected_keywords and not missing_keywords:
             matched_facts.append(fact)
         else:
             missing_facts.append({
                 "fact": fact,
-                "missing_keywords": sorted(
-                    expected_keywords - retrieved_keywords
-                ),
+                "missing_keywords": sorted(missing_keywords),
                 "matched_keywords": sorted(matched_keywords),
             })
 
