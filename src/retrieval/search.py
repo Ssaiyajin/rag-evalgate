@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
@@ -27,17 +28,34 @@ class Retriever:
         with CHUNKS_FILE.open("r", encoding="utf-8") as file:
             self.chunks = json.load(file)
 
-        self.embeddings = np.load(EMBEDDINGS_FILE)
+        embeddings = np.load(EMBEDDINGS_FILE)
 
-        if len(self.chunks) != len(self.embeddings):
+        if len(self.chunks) != len(embeddings):
             raise ValueError(
                 "Chunk count does not match embedding count."
             )
 
+        if embeddings.ndim != 2 or embeddings.shape[0] == 0:
+            raise ValueError("Embeddings must be a non-empty 2D matrix.")
+
+        if not np.isfinite(embeddings).all():
+            raise ValueError("Embeddings contain invalid numeric values.")
+
+        self.embeddings = np.ascontiguousarray(
+            embeddings,
+            dtype=np.float32
+        )
+
+        self.index = faiss.IndexFlatIP(self.embeddings.shape[1])
+        self.index.add(self.embeddings)
+
         self.model = SentenceTransformer(MODEL_NAME, device="cpu")
 
+        print(f"FAISS index created: {self.index.ntotal} vectors")
+        print(f"Embedding dimensions: {self.index.d}")
+
     def search(self, query: str, top_k: int = 5) -> list[dict]:
-        """Retrieve the most relevant document chunks."""
+        """Retrieve the most relevant document chunks using FAISS."""
 
         if not query.strip():
             raise ValueError("Query cannot be empty.")
@@ -51,21 +69,32 @@ class Retriever:
             normalize_embeddings=True
         )
 
-        scores = self.embeddings @ query_embedding
+        query_embedding = np.ascontiguousarray(
+            query_embedding.reshape(1, -1),
+            dtype=np.float32
+        )
 
-        ranked_indices = np.argsort(scores)[::-1][:top_k]
+        if query_embedding.shape[1] != self.index.d:
+            raise ValueError("Query embedding dimension does not match index.")
+
+        scores, indices = self.index.search(
+            query_embedding,
+            min(top_k, self.index.ntotal)
+        )
 
         results = []
 
-        for index in ranked_indices:
+        for score, index in zip(scores[0], indices[0]):
+            if index < 0:
+                continue
+
             chunk = self.chunks[int(index)]
 
             results.append({
                 "source": chunk["source"],
                 "chunk_index": chunk["chunk_index"],
                 "content": chunk["content"],
-                "score": float(scores[index])
+                "score": float(score)
             })
 
         return results
-
