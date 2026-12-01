@@ -35,10 +35,18 @@ def answer_coverage(
     for fact in answer_key:
         expected_keywords = extract_keywords(fact)
 
+        matched_keywords = expected_keywords & retrieved_keywords
+
         if expected_keywords.issubset(retrieved_keywords):
             matched_facts.append(fact)
         else:
-            missing_facts.append(fact)
+            missing_facts.append({
+                "fact": fact,
+                "missing_keywords": sorted(
+                    expected_keywords - retrieved_keywords
+                ),
+                "matched_keywords": sorted(matched_keywords),
+            })
 
     coverage = len(matched_facts) / len(answer_key)
 
