@@ -1,0 +1,1442 @@
+{
+  "400": {
+    "metrics": {
+      "chunk_size": 400,
+      "overlap": 60,
+      "total_chunks": 124,
+      "total_questions": 36,
+      "hit_rate": 1.0,
+      "mrr": 0.9861111111111112
+    },
+    "results": [
+      {
+        "id": "DOCKER-001",
+        "expected_source": "docker_fundamentals.md",
+        "retrieved_sources": [
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "DOCKER-002",
+        "expected_source": "docker_fundamentals.md",
+        "retrieved_sources": [
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "DOCKER-003",
+        "expected_source": "docker_fundamentals.md",
+        "retrieved_sources": [
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "DOCKER-004",
+        "expected_source": "docker_fundamentals.md",
+        "retrieved_sources": [
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "K8S-001",
+        "expected_source": "kubernetes_fundamentals.md",
+        "retrieved_sources": [
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "K8S-002",
+        "expected_source": "kubernetes_fundamentals.md",
+        "retrieved_sources": [
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "K8S-003",
+        "expected_source": "kubernetes_fundamentals.md",
+        "retrieved_sources": [
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "docker_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "K8S-004",
+        "expected_source": "kubernetes_fundamentals.md",
+        "retrieved_sources": [
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "GHA-001",
+        "expected_source": "github_actions_fundamentals.md",
+        "retrieved_sources": [
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "GHA-002",
+        "expected_source": "github_actions_fundamentals.md",
+        "retrieved_sources": [
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "GHA-003",
+        "expected_source": "github_actions_fundamentals.md",
+        "retrieved_sources": [
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "GHA-004",
+        "expected_source": "github_actions_fundamentals.md",
+        "retrieved_sources": [
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "TF-001",
+        "expected_source": "terraform_fundamentals.md",
+        "retrieved_sources": [
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "TF-002",
+        "expected_source": "terraform_fundamentals.md",
+        "retrieved_sources": [
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "TF-003",
+        "expected_source": "terraform_fundamentals.md",
+        "retrieved_sources": [
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "TF-004",
+        "expected_source": "terraform_fundamentals.md",
+        "retrieved_sources": [
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "AWS-001",
+        "expected_source": "aws_fundamentals.md",
+        "retrieved_sources": [
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "networking_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "AWS-002",
+        "expected_source": "aws_fundamentals.md",
+        "retrieved_sources": [
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "AWS-003",
+        "expected_source": "aws_fundamentals.md",
+        "retrieved_sources": [
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "AWS-004",
+        "expected_source": "aws_fundamentals.md",
+        "retrieved_sources": [
+          "networking_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 0.5,
+        "hit": true
+      },
+      {
+        "id": "LINUX-001",
+        "expected_source": "linux_fundamentals.md",
+        "retrieved_sources": [
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "linux_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "LINUX-002",
+        "expected_source": "linux_fundamentals.md",
+        "retrieved_sources": [
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "linux_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "LINUX-003",
+        "expected_source": "linux_fundamentals.md",
+        "retrieved_sources": [
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "cicd_fundamentals.md",
+          "linux_fundamentals.md",
+          "cicd_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "LINUX-004",
+        "expected_source": "linux_fundamentals.md",
+        "retrieved_sources": [
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "cicd_fundamentals.md",
+          "docker_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "NET-001",
+        "expected_source": "networking_fundamentals.md",
+        "retrieved_sources": [
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "NET-002",
+        "expected_source": "networking_fundamentals.md",
+        "retrieved_sources": [
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "NET-003",
+        "expected_source": "networking_fundamentals.md",
+        "retrieved_sources": [
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "NET-004",
+        "expected_source": "networking_fundamentals.md",
+        "retrieved_sources": [
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "CICD-001",
+        "expected_source": "cicd_fundamentals.md",
+        "retrieved_sources": [
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "CICD-002",
+        "expected_source": "cicd_fundamentals.md",
+        "retrieved_sources": [
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "terraform_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "CICD-003",
+        "expected_source": "cicd_fundamentals.md",
+        "retrieved_sources": [
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "CICD-004",
+        "expected_source": "cicd_fundamentals.md",
+        "retrieved_sources": [
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "cicd_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "PY-001",
+        "expected_source": "python_fastapi_fundamentals.md",
+        "retrieved_sources": [
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "github_actions_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "PY-002",
+        "expected_source": "python_fastapi_fundamentals.md",
+        "retrieved_sources": [
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "PY-003",
+        "expected_source": "python_fastapi_fundamentals.md",
+        "retrieved_sources": [
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "PY-004",
+        "expected_source": "python_fastapi_fundamentals.md",
+        "retrieved_sources": [
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      }
+    ]
+  },
+  "800": {
+    "metrics": {
+      "chunk_size": 800,
+      "overlap": 120,
+      "total_chunks": 57,
+      "total_questions": 36,
+      "hit_rate": 1.0,
+      "mrr": 0.9861111111111112
+    },
+    "results": [
+      {
+        "id": "DOCKER-001",
+        "expected_source": "docker_fundamentals.md",
+        "retrieved_sources": [
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "docker_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "DOCKER-002",
+        "expected_source": "docker_fundamentals.md",
+        "retrieved_sources": [
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "terraform_fundamentals.md",
+          "docker_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "DOCKER-003",
+        "expected_source": "docker_fundamentals.md",
+        "retrieved_sources": [
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "DOCKER-004",
+        "expected_source": "docker_fundamentals.md",
+        "retrieved_sources": [
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "K8S-001",
+        "expected_source": "kubernetes_fundamentals.md",
+        "retrieved_sources": [
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "K8S-002",
+        "expected_source": "kubernetes_fundamentals.md",
+        "retrieved_sources": [
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "K8S-003",
+        "expected_source": "kubernetes_fundamentals.md",
+        "retrieved_sources": [
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "docker_fundamentals.md",
+          "networking_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "K8S-004",
+        "expected_source": "kubernetes_fundamentals.md",
+        "retrieved_sources": [
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "GHA-001",
+        "expected_source": "github_actions_fundamentals.md",
+        "retrieved_sources": [
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "cicd_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "GHA-002",
+        "expected_source": "github_actions_fundamentals.md",
+        "retrieved_sources": [
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "GHA-003",
+        "expected_source": "github_actions_fundamentals.md",
+        "retrieved_sources": [
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "GHA-004",
+        "expected_source": "github_actions_fundamentals.md",
+        "retrieved_sources": [
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "TF-001",
+        "expected_source": "terraform_fundamentals.md",
+        "retrieved_sources": [
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "TF-002",
+        "expected_source": "terraform_fundamentals.md",
+        "retrieved_sources": [
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "TF-003",
+        "expected_source": "terraform_fundamentals.md",
+        "retrieved_sources": [
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "TF-004",
+        "expected_source": "terraform_fundamentals.md",
+        "retrieved_sources": [
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "AWS-001",
+        "expected_source": "aws_fundamentals.md",
+        "retrieved_sources": [
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "terraform_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "AWS-002",
+        "expected_source": "aws_fundamentals.md",
+        "retrieved_sources": [
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "AWS-003",
+        "expected_source": "aws_fundamentals.md",
+        "retrieved_sources": [
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "terraform_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "AWS-004",
+        "expected_source": "aws_fundamentals.md",
+        "retrieved_sources": [
+          "networking_fundamentals.md",
+          "aws_fundamentals.md",
+          "networking_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 0.5,
+        "hit": true
+      },
+      {
+        "id": "LINUX-001",
+        "expected_source": "linux_fundamentals.md",
+        "retrieved_sources": [
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "github_actions_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "LINUX-002",
+        "expected_source": "linux_fundamentals.md",
+        "retrieved_sources": [
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "linux_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "LINUX-003",
+        "expected_source": "linux_fundamentals.md",
+        "retrieved_sources": [
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "cicd_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "LINUX-004",
+        "expected_source": "linux_fundamentals.md",
+        "retrieved_sources": [
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "cicd_fundamentals.md",
+          "docker_fundamentals.md",
+          "cicd_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "NET-001",
+        "expected_source": "networking_fundamentals.md",
+        "retrieved_sources": [
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "NET-002",
+        "expected_source": "networking_fundamentals.md",
+        "retrieved_sources": [
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "linux_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "NET-003",
+        "expected_source": "networking_fundamentals.md",
+        "retrieved_sources": [
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "docker_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "NET-004",
+        "expected_source": "networking_fundamentals.md",
+        "retrieved_sources": [
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "docker_fundamentals.md",
+          "networking_fundamentals.md",
+          "python_fastapi_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "CICD-001",
+        "expected_source": "cicd_fundamentals.md",
+        "retrieved_sources": [
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "cicd_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "CICD-002",
+        "expected_source": "cicd_fundamentals.md",
+        "retrieved_sources": [
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "CICD-003",
+        "expected_source": "cicd_fundamentals.md",
+        "retrieved_sources": [
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "CICD-004",
+        "expected_source": "cicd_fundamentals.md",
+        "retrieved_sources": [
+          "cicd_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "cicd_fundamentals.md",
+          "terraform_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "PY-001",
+        "expected_source": "python_fastapi_fundamentals.md",
+        "retrieved_sources": [
+          "python_fastapi_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "cicd_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "PY-002",
+        "expected_source": "python_fastapi_fundamentals.md",
+        "retrieved_sources": [
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "PY-003",
+        "expected_source": "python_fastapi_fundamentals.md",
+        "retrieved_sources": [
+          "python_fastapi_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "github_actions_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "PY-004",
+        "expected_source": "python_fastapi_fundamentals.md",
+        "retrieved_sources": [
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      }
+    ]
+  },
+  "1200": {
+    "metrics": {
+      "chunk_size": 1200,
+      "overlap": 180,
+      "total_chunks": 38,
+      "total_questions": 36,
+      "hit_rate": 1.0,
+      "mrr": 1.0
+    },
+    "results": [
+      {
+        "id": "DOCKER-001",
+        "expected_source": "docker_fundamentals.md",
+        "retrieved_sources": [
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "DOCKER-002",
+        "expected_source": "docker_fundamentals.md",
+        "retrieved_sources": [
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "terraform_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "DOCKER-003",
+        "expected_source": "docker_fundamentals.md",
+        "retrieved_sources": [
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "DOCKER-004",
+        "expected_source": "docker_fundamentals.md",
+        "retrieved_sources": [
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "K8S-001",
+        "expected_source": "kubernetes_fundamentals.md",
+        "retrieved_sources": [
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "cicd_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "K8S-002",
+        "expected_source": "kubernetes_fundamentals.md",
+        "retrieved_sources": [
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "cicd_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "K8S-003",
+        "expected_source": "kubernetes_fundamentals.md",
+        "retrieved_sources": [
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "docker_fundamentals.md",
+          "docker_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "K8S-004",
+        "expected_source": "kubernetes_fundamentals.md",
+        "retrieved_sources": [
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "GHA-001",
+        "expected_source": "github_actions_fundamentals.md",
+        "retrieved_sources": [
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "cicd_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "GHA-002",
+        "expected_source": "github_actions_fundamentals.md",
+        "retrieved_sources": [
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "cicd_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "GHA-003",
+        "expected_source": "github_actions_fundamentals.md",
+        "retrieved_sources": [
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "cicd_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "GHA-004",
+        "expected_source": "github_actions_fundamentals.md",
+        "retrieved_sources": [
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "cicd_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "TF-001",
+        "expected_source": "terraform_fundamentals.md",
+        "retrieved_sources": [
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "TF-002",
+        "expected_source": "terraform_fundamentals.md",
+        "retrieved_sources": [
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "cicd_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "TF-003",
+        "expected_source": "terraform_fundamentals.md",
+        "retrieved_sources": [
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "TF-004",
+        "expected_source": "terraform_fundamentals.md",
+        "retrieved_sources": [
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "AWS-001",
+        "expected_source": "aws_fundamentals.md",
+        "retrieved_sources": [
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "networking_fundamentals.md",
+          "terraform_fundamentals.md",
+          "terraform_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "AWS-002",
+        "expected_source": "aws_fundamentals.md",
+        "retrieved_sources": [
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "AWS-003",
+        "expected_source": "aws_fundamentals.md",
+        "retrieved_sources": [
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "AWS-004",
+        "expected_source": "aws_fundamentals.md",
+        "retrieved_sources": [
+          "aws_fundamentals.md",
+          "networking_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "LINUX-001",
+        "expected_source": "linux_fundamentals.md",
+        "retrieved_sources": [
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "LINUX-002",
+        "expected_source": "linux_fundamentals.md",
+        "retrieved_sources": [
+          "linux_fundamentals.md",
+          "linux_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "aws_fundamentals.md",
+          "docker_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "LINUX-003",
+        "expected_source": "linux_fundamentals.md",
+        "retrieved_sources": [
+          "linux_fundamentals.md",
+          "aws_fundamentals.md",
+          "linux_fundamentals.md",
+          "cicd_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "LINUX-004",
+        "expected_source": "linux_fundamentals.md",
+        "retrieved_sources": [
+          "linux_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "docker_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "docker_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "NET-001",
+        "expected_source": "networking_fundamentals.md",
+        "retrieved_sources": [
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "docker_fundamentals.md",
+          "aws_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "NET-002",
+        "expected_source": "networking_fundamentals.md",
+        "retrieved_sources": [
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "linux_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "NET-003",
+        "expected_source": "networking_fundamentals.md",
+        "retrieved_sources": [
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "linux_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "NET-004",
+        "expected_source": "networking_fundamentals.md",
+        "retrieved_sources": [
+          "networking_fundamentals.md",
+          "networking_fundamentals.md",
+          "docker_fundamentals.md",
+          "networking_fundamentals.md",
+          "python_fastapi_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "CICD-001",
+        "expected_source": "cicd_fundamentals.md",
+        "retrieved_sources": [
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "docker_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "CICD-002",
+        "expected_source": "cicd_fundamentals.md",
+        "retrieved_sources": [
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "github_actions_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "CICD-003",
+        "expected_source": "cicd_fundamentals.md",
+        "retrieved_sources": [
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "cicd_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "github_actions_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "CICD-004",
+        "expected_source": "cicd_fundamentals.md",
+        "retrieved_sources": [
+          "cicd_fundamentals.md",
+          "kubernetes_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "cicd_fundamentals.md",
+          "kubernetes_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "PY-001",
+        "expected_source": "python_fastapi_fundamentals.md",
+        "retrieved_sources": [
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "cicd_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "PY-002",
+        "expected_source": "python_fastapi_fundamentals.md",
+        "retrieved_sources": [
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "PY-003",
+        "expected_source": "python_fastapi_fundamentals.md",
+        "retrieved_sources": [
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "github_actions_fundamentals.md",
+          "python_fastapi_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      },
+      {
+        "id": "PY-004",
+        "expected_source": "python_fastapi_fundamentals.md",
+        "retrieved_sources": [
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md",
+          "python_fastapi_fundamentals.md"
+        ],
+        "reciprocal_rank": 1.0,
+        "hit": true
+      }
+    ]
+  }
+}

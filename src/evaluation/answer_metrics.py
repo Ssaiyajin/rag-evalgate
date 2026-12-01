@@ -1,0 +1,50 @@
+
+import re
+
+STOP_WORDS = {
+    "are", "is", "the", "a", "an", "at", "of", "in",
+    "to", "and", "with", "on", "for", "by"
+}
+
+
+def extract_keywords(text: str) -> set[str]:
+    words = re.findall(r"\b[a-z0-9]+\b", text.lower())
+    return {
+        word for word in words
+        if word not in STOP_WORDS
+    }
+
+
+def answer_coverage(
+    retrieved_chunks: list[dict],
+    answer_key: list[str]
+) -> dict:
+    if not answer_key:
+        raise ValueError("Answer key cannot be empty.")
+
+    retrieved_text = " ".join(
+        chunk["content"]
+        for chunk in retrieved_chunks
+    )
+
+    retrieved_keywords = extract_keywords(retrieved_text)
+
+    matched_facts = []
+    missing_facts = []
+
+    for fact in answer_key:
+        expected_keywords = extract_keywords(fact)
+
+        if expected_keywords.issubset(retrieved_keywords):
+            matched_facts.append(fact)
+        else:
+            missing_facts.append(fact)
+
+    coverage = len(matched_facts) / len(answer_key)
+
+    return {
+        "coverage": coverage,
+        "matched_facts": matched_facts,
+        "missing_facts": missing_facts,
+        "total_facts": len(answer_key),
+    }

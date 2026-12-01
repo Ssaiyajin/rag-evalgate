@@ -1,0 +1,58 @@
+
+name: RAG-EvalGate Evaluation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Cache embedding model
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/huggingface
+          key: huggingface-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            huggingface-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Configure model cache
+        run: echo "HF_HOME=${{ runner.temp }}/huggingface" >> $GITHUB_ENV
+
+      - name: Run ingestion
+        run: python -m src.ingest.pipeline
+
+      - name: Generate embeddings
+        run: python -m src.retrieval.embedder
+
+      - name: Evaluate retrieval
+        run: python -m src.evaluation.evaluate_retrieval
+
+      - name: Evaluate answers
+        run: python -m src.evaluation.evaluate_answers
+
+      - name: Upload evaluation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rag-evaluation-results
+          path: evals/results/*.json
+          if-no-files-found: warn
+          retention-days: 14
