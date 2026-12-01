@@ -8,18 +8,12 @@ class BaseGenerator(ABC):
     @property
     @abstractmethod
     def provider_name(self) -> str:
-        """Return the provider's name."""
         pass
+
+    def is_available(self) -> bool:
+        """Check whether the provider can be used."""
+        return True
 
     @abstractmethod
     def generate(self, messages: list[dict]) -> str:
-        """
-        Generate an answer from chat messages.
-
-        Args:
-            messages: Provider-independent system and user messages.
-
-        Returns:
-            Generated answer as a string.
-        """
         pass

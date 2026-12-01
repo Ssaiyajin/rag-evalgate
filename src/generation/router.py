@@ -1,0 +1,97 @@
+
+from .base import BaseGenerator
+from .hosted import HostedGenerator
+
+
+class GenerationRouter:
+    """Selects local or hosted inference using configuration."""
+
+    def __init__(
+        self,
+        config: dict,
+        local_generator: BaseGenerator | None = None,
+        hosted_generator: BaseGenerator | None = None,
+    ):
+        self.config = config
+
+        if hosted_generator is None:
+            hosted_config = config["hosted"]
+
+            if not hosted_config.get("enabled", False):
+                raise ValueError("Hosted inference is disabled.")
+
+            hosted_generator = HostedGenerator(
+                base_url=hosted_config["base_url"],
+                model=hosted_config["model"],
+                api_key_env=hosted_config.get(
+                    "api_key_env", "RAG_HOSTED_API_KEY"
+                ),
+                timeout=hosted_config.get("timeout", 60),
+            )
+
+        self.hosted_generator = hosted_generator
+        self.local_generator = local_generator
+
+    def generate(self, messages: list[dict]) -> str:
+        if not messages:
+            raise ValueError("Messages cannot be empty.")
+
+        provider = self.config["provider"]
+
+        if provider == "hosted":
+            return self.hosted_generator.generate(messages)
+
+        if provider == "local":
+            return self._generate_local(messages, allow_fallback=False)
+
+        if provider == "auto":
+            if self.config["local"]["enabled"]:
+                return self._generate_local(
+                    messages,
+                    allow_fallback=self.config["fallback_to_hosted"],
+                )
+
+            return self.hosted_generator.generate(messages)
+
+        raise ValueError(f"Unsupported provider: {provider}")
+
+    def _generate_local(
+        self,
+        messages: list[dict],
+        allow_fallback: bool,
+    ) -> str:
+        local = self.local_generator
+
+        if not self.config["local"]["enabled"] or local is None:
+            return self._fallback_or_raise(
+                messages,
+                allow_fallback,
+                "Local inference is not configured.",
+            )
+
+        if not local.is_available():
+            return self._fallback_or_raise(
+                messages,
+                allow_fallback,
+                "Local inference is unavailable.",
+            )
+
+        try:
+            return local.generate(messages)
+        except Exception as error:
+            return self._fallback_or_raise(
+                messages,
+                allow_fallback,
+                f"Local inference failed: {error}",
+            )
+
+    def _fallback_or_raise(
+        self,
+        messages: list[dict],
+        allow_fallback: bool,
+        reason: str,
+    ) -> str:
+        if not allow_fallback:
+            raise RuntimeError(reason)
+
+        return self.hosted_generator.generate(messages)
