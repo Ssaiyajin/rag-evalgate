@@ -46,6 +46,15 @@ def evaluate_answers() -> dict:
             "matched_facts": evaluation["matched_facts"],
             "missing_facts": evaluation["missing_facts"],
             "total_facts": evaluation["total_facts"],
+            "retrieved_chunks": [
+                {
+                    "source": result["source"],
+                    "chunk_index": result["chunk_index"],
+                    "score": result["score"],
+                    "content": result["content"],
+                }
+                for result in results
+            ],
         })
 
     average_coverage = sum(
