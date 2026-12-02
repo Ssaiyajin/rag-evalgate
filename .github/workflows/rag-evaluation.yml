@@ -42,10 +42,10 @@ jobs:
       - name: Generate embeddings
         run: python -m src.retrieval.embedder
 
-      - name: Evaluate retrieval
+      - name: Evaluate retrieval and enforce thresholds
         run: python -m src.evaluation.evaluate_retrieval
 
-      - name: Evaluate answers
+      - name: Evaluate lexical answer coverage
         run: python -m src.evaluation.evaluate_answers
 
       - name: Upload evaluation results
