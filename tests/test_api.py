@@ -2,7 +2,7 @@
 import unittest
 
 from fastapi.testclient import TestClient
-
+from prometheus_client import REGISTRY
 from src.api.app import app, get_pipeline
 
 
@@ -135,6 +135,96 @@ class TestRAGEvalGateAPI(unittest.TestCase):
         )
         self.assertNotIn("Sensitive internal error", response.text)
 
+
+
+
+    def test_metrics_endpoint_returns_prometheus_data(self):
+        response = self.client.get("/metrics")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(
+            "rag_http_requests_total",
+            response.text,
+        )
+        self.assertIn(
+            "rag_http_request_duration_seconds",
+            response.text,
+        )
+
+    def test_health_request_increments_prometheus_counter(self):
+        labels = {
+            "method": "GET",
+            "endpoint": "/health",
+            "status": "200",
+        }
+
+        before = REGISTRY.get_sample_value(
+            "rag_http_requests_total",
+            labels,
+        ) or 0
+
+        response = self.client.get("/health")
+
+        after = REGISTRY.get_sample_value(
+            "rag_http_requests_total",
+            labels,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(after - before, 1)
+
+    def test_ask_request_records_latency(self):
+        labels = {
+            "method": "POST",
+            "endpoint": "/ask",
+        }
+
+        before = REGISTRY.get_sample_value(
+            "rag_http_request_duration_seconds_count",
+            labels,
+        ) or 0
+
+        response = self.client.post(
+            "/ask",
+            json={"question": "What does Docker do?"},
+        )
+
+        after = REGISTRY.get_sample_value(
+            "rag_http_request_duration_seconds_count",
+            labels,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(after - before, 1)
+
+    def test_failed_ask_request_increments_503_counter(self):
+        labels = {
+            "method": "POST",
+            "endpoint": "/ask",
+            "status": "503",
+        }
+
+        before = REGISTRY.get_sample_value(
+            "rag_http_requests_total",
+            labels,
+        ) or 0
+
+        self.fake_pipeline.error = RuntimeError(
+            "Simulated service failure"
+        )
+
+        response = self.client.post(
+            "/ask",
+            json={"question": "What does Docker do?"},
+        )
+
+        after = REGISTRY.get_sample_value(
+            "rag_http_requests_total",
+            labels,
+        )
+
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(after - before, 1)
 
 if __name__ == "__main__":
     unittest.main()

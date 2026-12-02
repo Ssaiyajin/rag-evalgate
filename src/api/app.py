@@ -1,12 +1,15 @@
-
+import time
 import logging
 from functools import lru_cache
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from pydantic import BaseModel, Field, field_validator
+from websockets import route
 
 from src.generation.pipeline import RAGGenerationPipeline
+from prometheus_client import CONTENT_TYPE_LATEST
 
+from src.monitoring.metrics import record_request, get_metrics
 
 logger = logging.getLogger(__name__)
 
@@ -16,7 +19,29 @@ app = FastAPI(
     version="1.0.0",
 )
 
+@app.middleware("http")
+async def prometheus_monitoring(request: Request, call_next):
+    start_time = time.perf_counter()
+    status_code = 500
 
+    try:
+        response = await call_next(request)
+        status_code = response.status_code
+        return response
+
+    finally:
+        route = request.scope.get("route")
+        endpoint = route.path if route else "unmatched"
+
+        if endpoint != "/metrics":
+            duration = time.perf_counter() - start_time
+
+            record_request(
+                method=request.method,
+                endpoint=endpoint,
+                status=status_code,
+                duration=duration,
+            )
 class AskRequest(BaseModel):
     question: str = Field(
         min_length=1,
@@ -60,6 +85,15 @@ def get_pipeline() -> RAGGenerationPipeline:
 @app.get("/health", response_model=HealthResponse)
 def health():
     return {"status": "healthy"}
+
+@app.get("/metrics", include_in_schema=False)
+def metrics():
+    content, content_type = get_metrics()
+
+    return Response(
+        content=content,
+        media_type=content_type,
+    )
 
 
 @app.post(
