@@ -1,5 +1,6 @@
 
 import json
+import sys
 from pathlib import Path
 
 from src.retrieval.search import Retriever
@@ -7,6 +8,10 @@ from src.evaluation.retrieval_metrics import (
     reciprocal_rank,
     hit_rate,
     mean_reciprocal_rank,
+)
+from src.evaluation.thresholds import (
+    load_thresholds,
+    check_thresholds,
 )
 
 
@@ -17,7 +22,7 @@ RESULTS_FILE = PROJECT_ROOT / "evals" / "results" / "retrieval_results.json"
 
 
 def evaluate_retrieval(top_k: int = 5) -> dict:
-    """Evaluate retrieval against the gold evaluation dataset."""
+    """Evaluate retrieval and enforce configured quality thresholds."""
 
     if not QUESTIONS_FILE.exists():
         raise FileNotFoundError(
@@ -38,12 +43,12 @@ def evaluate_retrieval(top_k: int = 5) -> dict:
     for question in questions:
         results = retriever.search(
             question["question"],
-            top_k=top_k
+            top_k=top_k,
         )
 
         rr = reciprocal_rank(
             results,
-            question["expected_source"]
+            question["expected_source"],
         )
 
         evaluation_results.append({
@@ -65,8 +70,20 @@ def evaluate_retrieval(top_k: int = 5) -> dict:
         "mrr": mean_reciprocal_rank(evaluation_results),
     }
 
+    thresholds = load_thresholds()
+
+    threshold_result = check_thresholds(
+        {
+            "hit_rate": metrics["hit_rate"],
+            "mrr": metrics["mrr"],
+        },
+        thresholds,
+        "retrieval",
+    )
+
     output = {
         "metrics": metrics,
+        "threshold_evaluation": threshold_result,
         "results": evaluation_results,
     }
 
@@ -80,10 +97,37 @@ def evaluate_retrieval(top_k: int = 5) -> dict:
     print(f"Questions: {metrics['total_questions']}")
     print(f"Hit Rate@{top_k}: {metrics['hit_rate']:.4f}")
     print(f"MRR: {metrics['mrr']:.4f}")
+
+    print("\nThreshold Evaluation")
+    print("--------------------")
+
+    for name, result in threshold_result["checks"].items():
+        status = "PASS" if result["passed"] else "FAIL"
+
+        print(
+            f"{name}: {status} "
+            f"(actual={result['actual']:.4f}, "
+            f"minimum={result['minimum']:.4f})"
+        )
+
     print(f"\nResults saved to: {RESULTS_FILE}")
+
+    if not threshold_result["passed"]:
+        print("\nRetrieval quality gate FAILED.")
+        return output
+
+    print("\nRetrieval quality gate PASSED.")
 
     return output
 
 
 if __name__ == "__main__":
-    evaluate_retrieval()
+    try:
+        result = evaluate_retrieval()
+
+        if not result["threshold_evaluation"]["passed"]:
+            sys.exit(1)
+
+    except Exception as error:
+        print(f"Retrieval evaluation failed: {error}")
+        sys.exit(1)

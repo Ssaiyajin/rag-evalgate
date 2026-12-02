@@ -1,9 +1,16 @@
+
 import json
+import sys
 from pathlib import Path
+
 from tqdm import tqdm
+
 from src.generation.pipeline import RAGGenerationPipeline
 from src.evaluation.answer_metrics import generated_answer_coverage
 from src.evaluation.semantic_metrics import SemanticEvaluator
+from src.evaluation.thresholds import load_thresholds, check_thresholds
+
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 QUESTIONS_FILE = PROJECT_ROOT / "data" / "eval" / "questions.json"
@@ -13,10 +20,13 @@ RESULTS_FILE = (
 
 
 def evaluate_generation(limit: int | None = None) -> dict:
+    """Evaluate generated answers and enforce quality thresholds."""
+
     with QUESTIONS_FILE.open("r", encoding="utf-8") as file:
         dataset = json.load(file)
 
     questions = dataset["questions"]
+
     if limit is not None:
         if limit < 1:
             raise ValueError("Limit must be at least 1.")
@@ -31,10 +41,10 @@ def evaluate_generation(limit: int | None = None) -> dict:
     evaluation_results = []
 
     for question in tqdm(
-    questions,
-    desc="Evaluating generation",
-    unit="question",
-            ):
+        questions,
+        desc="Evaluating generation",
+        unit="question",
+    ):
         result = pipeline.answer(question["question"])
 
         answer_evaluation = generated_answer_coverage(
@@ -69,7 +79,6 @@ def evaluate_generation(limit: int | None = None) -> dict:
             ],
         })
 
-        
     total_questions = len(evaluation_results)
 
     average_coverage = sum(
@@ -87,16 +96,31 @@ def evaluate_generation(limit: int | None = None) -> dict:
         for result in evaluation_results
     )
 
-    output = {
-        "metrics": {
-            "total_questions": total_questions,
-            "average_generated_answer_coverage": average_coverage,
-            "average_semantic_similarity": average_semantic_similarity,
-            "valid_citation_questions": citation_valid_count,
-            "citation_validity_rate": (
-                citation_valid_count / total_questions
-            ),
+    citation_validity_rate = citation_valid_count / total_questions
+
+    metrics = {
+        "total_questions": total_questions,
+        "average_generated_answer_coverage": average_coverage,
+        "average_semantic_similarity": average_semantic_similarity,
+        "valid_citation_questions": citation_valid_count,
+        "citation_validity_rate": citation_validity_rate,
+    }
+
+    thresholds = load_thresholds()
+
+    threshold_result = check_thresholds(
+        {
+            "minimum_answer_coverage": average_coverage,
+            "minimum_semantic_similarity": average_semantic_similarity,
+            "minimum_citation_validity_rate": citation_validity_rate,
         },
+        thresholds,
+        "generation",
+    )
+
+    output = {
+        "metrics": metrics,
+        "threshold_evaluation": threshold_result,
         "results": evaluation_results,
     }
 
@@ -108,18 +132,43 @@ def evaluate_generation(limit: int | None = None) -> dict:
     print("\nGeneration Evaluation")
     print("---------------------")
     print(f"Questions: {total_questions}")
-    print(
-        f"Average semantic similarity: "
-        f"{average_semantic_similarity:.2%}"
-    )
+    print(f"Average answer coverage: {average_coverage:.2%}")
+    print(f"Average semantic similarity: {average_semantic_similarity:.2%}")
     print(
         f"Citation validity: "
-        f"{citation_valid_count}/{total_questions}"
+        f"{citation_valid_count}/{total_questions} "
+        f"({citation_validity_rate:.2%})"
     )
-    print(f"Results saved to: {RESULTS_FILE}")
+
+    print("\nGeneration Quality Gate")
+    print("-----------------------")
+
+    for name, check in threshold_result["checks"].items():
+        status = "PASS" if check["passed"] else "FAIL"
+
+        print(
+            f"{name}: {status} "
+            f"(actual={check['actual']:.4f}, "
+            f"minimum={check['minimum']:.4f})"
+        )
+
+    print(f"\nResults saved to: {RESULTS_FILE}")
+
+    if threshold_result["passed"]:
+        print("\nGeneration quality gate PASSED.")
+    else:
+        print("\nGeneration quality gate FAILED.")
 
     return output
 
 
 if __name__ == "__main__":
-    evaluate_generation()
+    try:
+        result = evaluate_generation()
+
+        if not result["threshold_evaluation"]["passed"]:
+            sys.exit(1)
+
+    except Exception as error:
+        print(f"Generation evaluation failed: {error}")
+        sys.exit(1)

@@ -6,6 +6,21 @@
     "hit_rate": 1.0,
     "mrr": 0.9861111111111112
   },
+  "threshold_evaluation": {
+    "passed": true,
+    "checks": {
+      "hit_rate": {
+        "actual": 1.0,
+        "minimum": 0.9,
+        "passed": true
+      },
+      "mrr": {
+        "actual": 0.9861111111111112,
+        "minimum": 0.85,
+        "passed": true
+      }
+    }
+  },
   "results": [
     {
       "id": "DOCKER-001",
