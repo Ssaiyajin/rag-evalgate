@@ -1,3 +1,4 @@
+
 import json
 import tempfile
 import unittest
@@ -30,10 +31,25 @@ class TestGenerationEvaluation(unittest.TestCase):
             },
         }
 
+        fake_semantic_result = {
+            "average_similarity": 0.82,
+            "fact_scores": [
+                {
+                    "fact": "Docker",
+                    "similarity": 0.82,
+                }
+            ],
+        }
+
         class FakePipeline:
             def answer(self, question):
                 return fake_result
 
+        class FakeSemanticEvaluator:
+            def evaluate(self, answer, answer_key):
+                return fake_semantic_result
+            
+           
         with tempfile.TemporaryDirectory() as temp_dir:
             questions_file = Path(temp_dir) / "questions.json"
             results_file = Path(temp_dir) / "results.json"
@@ -65,6 +81,19 @@ class TestGenerationEvaluation(unittest.TestCase):
                     "RAGGenerationPipeline",
                     return_value=FakePipeline(),
                 ),
+                patch.object(
+                    evaluate_generation,
+                    "SemanticEvaluator",
+                    return_value=FakeSemanticEvaluator(),
+                ),
+                patch(
+                    "src.evaluation.evaluate_generation.generated_answer_coverage",
+                    return_value={
+                        "coverage": 1.0,
+                        "matched_facts": ["Docker"],
+                        "missing_facts": [],
+                    },
+                ),
             ):
                 evaluate_generation.evaluate_generation()
 
@@ -72,7 +101,8 @@ class TestGenerationEvaluation(unittest.TestCase):
                 results_file.read_text(encoding="utf-8")
             )
 
-            chunk = saved_results["results"][0]["retrieved_chunks"][0]
+            result = saved_results["results"][0]
+            chunk = result["retrieved_chunks"][0]
 
             self.assertEqual(
                 chunk["source"],
@@ -83,6 +113,17 @@ class TestGenerationEvaluation(unittest.TestCase):
             self.assertEqual(
                 chunk["content"],
                 "Docker is a container platform.",
+            )
+
+            self.assertEqual(result["semantic_similarity"], 0.82)
+            self.assertEqual(
+                result["semantic_fact_scores"],
+                fake_semantic_result["fact_scores"],
+            )
+
+            self.assertEqual(
+                saved_results["metrics"]["average_semantic_similarity"],
+                0.82,
             )
 
 
