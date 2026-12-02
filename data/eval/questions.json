@@ -85,8 +85,7 @@
       "question": "Where are GitHub Actions workflow files stored?",
       "expected_source": "github_actions_fundamentals.md",
       "answer_key": [
-        "Inside the .github/workflows/ directory",
-        "Workflow files use YAML"
+        "Workflow files are stored in .github/workflows/"
       ]
     },
     {
@@ -103,8 +102,7 @@
       "question": "How can one GitHub Actions job wait for another job to finish?",
       "expected_source": "github_actions_fundamentals.md",
       "answer_key": [
-        "Use the needs keyword",
-        "The dependent job waits for the required job to complete successfully"
+        "A job with needs: build waits for the build job to complete successfully before running"
       ]
     },
     {
@@ -122,7 +120,7 @@
       "expected_source": "terraform_fundamentals.md",
       "answer_key": [
         "Terraform declares the desired infrastructure state",
-        "Terraform determines the actions required to reach that state"
+        "Terraform determines the actions required to move the existing infrastructure toward the declared configuration"
       ]
     },
     {
@@ -131,7 +129,7 @@
       "expected_source": "terraform_fundamentals.md",
       "answer_key": [
         "Previews proposed infrastructure changes",
-        "Does not itself execute the changes"
+        "Terraform apply executes the planned changes"
       ]
     },
     {
@@ -140,7 +138,7 @@
       "expected_source": "terraform_fundamentals.md",
       "answer_key": [
         "Records relationships between configuration and real infrastructure",
-        "Helps determine which resources need creation, updates or deletion"
+        "State helps Terraform determine which resources need to be created, updated, or deleted"
       ]
     },
     {
@@ -157,8 +155,7 @@
       "question": "What is the difference between an AWS Region and an Availability Zone?",
       "expected_source": "aws_fundamentals.md",
       "answer_key": [
-        "A Region is a separate geographic area",
-        "An Availability Zone consists of one or more discrete data centers within a Region"
+        "An Availability Zone consists of one or more discrete data centers with independent power, networking, and connectivity"
       ]
     },
     {
@@ -176,7 +173,7 @@
       "answer_key": [
         "S3 is an object storage service",
         "Data is stored as objects inside buckets",
-        "Objects have keys"
+        "A key uniquely identifies an object within a bucket"
       ]
     },
     {
@@ -240,7 +237,7 @@
       "expected_source": "networking_fundamentals.md",
       "answer_key": [
         "DNS translates domain names into IP addresses",
-        "DNS also provides other types of records"
+        "DNS provides other types of records"
       ]
     },
     {
@@ -258,7 +255,7 @@
       "expected_source": "networking_fundamentals.md",
       "answer_key": [
         "Ping tests network reachability using ICMP",
-        "Application port connectivity is a separate check"
+        "A successful ping does not guarantee that a specific application port is reachable"
       ]
     },
     {
@@ -266,8 +263,8 @@
       "question": "What is the difference between Continuous Delivery and Continuous Deployment?",
       "expected_source": "cicd_fundamentals.md",
       "answer_key": [
-        "Continuous Delivery keeps software ready for release and may require manual approval",
-        "Continuous Deployment automatically releases changes to production after required checks pass"
+        "Continuous Delivery automatically prepares code for release but production deployment may require manual approval",
+        "Continuous Deployment automatically deploys every change that passes the required checks to production"
       ]
     },
     {
@@ -289,8 +286,8 @@
       "question": "What is a quality gate in a CI/CD pipeline?",
       "expected_source": "cicd_fundamentals.md",
       "answer_key": [
-        "A condition that must pass before a pipeline can proceed",
-        "A failed quality gate can prevent deployment"
+        "A quality gate is a set of conditions that must pass before a pipeline can continue",
+        "A failed quality gate should stop the pipeline and report the failure"
       ]
     },
     {
@@ -298,8 +295,8 @@
       "question": "What is the difference between blue-green and canary deployment strategies?",
       "expected_source": "cicd_fundamentals.md",
       "answer_key": [
-        "Blue-green maintains two environments and switches traffic between them",
-        "Canary sends limited traffic to a new version before wider release"
+        "Blue-green deployment maintains two environments and switches traffic from the old environment to the new one",
+        "Canary deployment releases changes to a small percentage of users before expanding the rollout"
       ]
     },
     {
@@ -307,8 +304,7 @@
       "question": "Why should Python projects use virtual environments?",
       "expected_source": "python_fastapi_fundamentals.md",
       "answer_key": [
-        "Virtual environments isolate project dependencies",
-        "They prevent dependency conflicts with other projects and system Python"
+        "A Python virtual environment isolates project dependencies from system Python and other projects"
       ]
     },
     {
@@ -325,8 +321,8 @@
       "question": "Does using async automatically make CPU-intensive Python operations faster?",
       "expected_source": "python_fastapi_fundamentals.md",
       "answer_key": [
-        "No",
-        "CPU-intensive blocking operations may require a separate thread or process"
+        "Using async does not automatically make CPU-intensive operations faster",
+        "Blocking operations may require a separate thread or process"
       ]
     },
     {
@@ -335,7 +331,7 @@
       "expected_source": "python_fastapi_fundamentals.md",
       "answer_key": [
         "Use FastAPI TestClient",
-        "Send requests to endpoints and assert response codes and response data"
+        "Tests should verify expected response codes and response data"
       ]
     }
   ]

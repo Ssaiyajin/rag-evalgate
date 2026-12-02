@@ -38,35 +38,15 @@ def evaluate_answers() -> dict:
             retrieved_chunks,
             question["answer_key"],
         )
-        if question["id"] == "DOCKER-003":
-            print("\n--- RETRIEVAL DIAGNOSTICS: DOCKER-003 ---")
 
-            for rank, chunk in enumerate(retrieved_chunks, start=1):
-                print(f"\nRank: {rank}")
-                print(f"Source: {chunk['source']}")
-                print(f"Chunk: {chunk['chunk_index']}")
-                print(f"Score: {chunk['score']:.4f}")
-                print(f"Content:\n{chunk['content']}")
-
-            print("--- END DIAGNOSTICS ---\n")
         evaluation_results.append({
             "id": question["id"],
             "question": question["question"],
             "coverage": evaluation["coverage"],
             "matched_facts": evaluation["matched_facts"],
             "missing_facts": evaluation["missing_facts"],
-            "total_facts": evaluation["total_facts"],
-            "retrieved_chunks": [
-                {
-                    "source": result["source"],
-                    "chunk_index": result["chunk_index"],
-                    "score": result["score"],
-                    "content": result["content"],
-                }
-                for result in retrieved_chunks
-            ],
         })
-
+       
     average_coverage = sum(
         result["coverage"] for result in evaluation_results
     ) / len(evaluation_results)
