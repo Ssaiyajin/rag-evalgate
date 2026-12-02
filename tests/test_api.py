@@ -7,7 +7,14 @@ from src.api.app import app, get_pipeline
 
 
 class FakePipeline:
+
+    def __init__(self):
+        self.error = None
+
     def answer(self, question):
+        if self.error:
+            raise self.error
+
         return {
             "question": question,
             "answer": "Docker maps host ports to container ports. [S1]",
@@ -32,7 +39,12 @@ class FakePipeline:
 class TestRAGEvalGateAPI(unittest.TestCase):
 
     def setUp(self):
-        app.dependency_overrides[get_pipeline] = lambda: FakePipeline()
+        self.fake_pipeline = FakePipeline()
+
+        app.dependency_overrides[get_pipeline] = (
+            lambda: self.fake_pipeline
+        )
+
         self.client = TestClient(app)
 
     def tearDown(self):
@@ -53,10 +65,23 @@ class TestRAGEvalGateAPI(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
 
         data = response.json()
+
         self.assertIn("Docker maps host ports", data["answer"])
         self.assertEqual(data["provider"], "test")
         self.assertTrue(data["citation_validation"]["is_valid"])
         self.assertEqual(len(data["retrieved_chunks"]), 1)
+
+    def test_ask_trims_question_whitespace(self):
+        response = self.client.post(
+            "/ask",
+            json={"question": "  What does Docker do?  "},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json()["question"],
+            "What does Docker do?",
+        )
 
     def test_ask_rejects_empty_question(self):
         response = self.client.post(
@@ -70,6 +95,45 @@ class TestRAGEvalGateAPI(unittest.TestCase):
         response = self.client.post("/ask", json={})
 
         self.assertEqual(response.status_code, 422)
+
+    def test_ask_rejects_oversized_question(self):
+        response = self.client.post(
+            "/ask",
+            json={"question": "a" * 2001},
+        )
+
+        self.assertEqual(response.status_code, 422)
+
+    def test_pipeline_value_error_returns_422(self):
+        self.fake_pipeline.error = ValueError("Invalid question")
+
+        response = self.client.post(
+            "/ask",
+            json={"question": "What does Docker do?"},
+        )
+
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(
+            response.json()["detail"],
+            "Question could not be processed.",
+        )
+
+    def test_pipeline_failure_returns_generic_503(self):
+        self.fake_pipeline.error = RuntimeError(
+            "Sensitive internal error"
+        )
+
+        response = self.client.post(
+            "/ask",
+            json={"question": "What does Docker do?"},
+        )
+
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(
+            response.json()["detail"],
+            "The question-answering service is currently unavailable.",
+        )
+        self.assertNotIn("Sensitive internal error", response.text)
 
 
 if __name__ == "__main__":

@@ -1,12 +1,14 @@
 
+import logging
 from functools import lru_cache
 
 from fastapi import Depends, FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from src.generation.pipeline import RAGGenerationPipeline
 
-import logging
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="RAG-EvalGate API",
@@ -16,7 +18,21 @@ app = FastAPI(
 
 
 class AskRequest(BaseModel):
-    question: str = Field(min_length=1, max_length=2000)
+    question: str = Field(
+        min_length=1,
+        max_length=2000,
+        examples=["What does Docker port publishing do?"],
+    )
+
+    @field_validator("question")
+    @classmethod
+    def validate_question(cls, value: str) -> str:
+        value = value.strip()
+
+        if not value:
+            raise ValueError("Question cannot be empty.")
+
+        return value
 
 
 class AskResponse(BaseModel):
@@ -27,38 +43,53 @@ class AskResponse(BaseModel):
     citation_validation: dict
 
 
+class HealthResponse(BaseModel):
+    status: str
+
+
+class ErrorResponse(BaseModel):
+    detail: str
+
+
 @lru_cache(maxsize=1)
 def get_pipeline() -> RAGGenerationPipeline:
-    """Create the pipeline only when the first question is submitted."""
+    """Create the pipeline only when needed."""
     return RAGGenerationPipeline()
 
 
-@app.get("/health")
+@app.get("/health", response_model=HealthResponse)
 def health():
     return {"status": "healthy"}
 
 
-@app.post("/ask", response_model=AskResponse)
+@app.post(
+    "/ask",
+    response_model=AskResponse,
+    responses={
+        422: {"model": ErrorResponse},
+        503: {"model": ErrorResponse},
+    },
+)
 def ask(
     request: AskRequest,
     pipeline: RAGGenerationPipeline = Depends(get_pipeline),
-    ):
-    question = request.question.strip()
+):
+    try:
+        return pipeline.answer(request.question)
 
-    if not question:
+    except ValueError:
+        logger.warning("event=rag_request_rejected reason=invalid_question")
         raise HTTPException(
             status_code=422,
-            detail="Question cannot be empty.",
-        )
+            detail="Question could not be processed.",
+        ) from None
 
-    try:
-        result = pipeline.answer(question)
-        return result
-    except ValueError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
     except Exception as exc:
-        logging.exception("RAG API request failed")
+        logger.error(
+            "event=rag_request_failed exception_type=%s",
+            type(exc).__name__,
+        )
         raise HTTPException(
             status_code=503,
             detail="The question-answering service is currently unavailable.",
-        ) from exc
+        ) from None
