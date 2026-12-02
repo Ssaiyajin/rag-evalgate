@@ -1,0 +1,76 @@
+
+import unittest
+
+from fastapi.testclient import TestClient
+
+from src.api.app import app, get_pipeline
+
+
+class FakePipeline:
+    def answer(self, question):
+        return {
+            "question": question,
+            "answer": "Docker maps host ports to container ports. [S1]",
+            "provider": "test",
+            "retrieved_chunks": [
+                {
+                    "source": "docker_fundamentals.md",
+                    "chunk_index": 0,
+                    "content": "Docker port publishing maps host ports to container ports.",
+                    "score": 0.95,
+                }
+            ],
+            "citation_validation": {
+                "is_valid": True,
+                "valid_citations": ["S1"],
+                "invalid_citations": [],
+                "missing_citations": False,
+            },
+        }
+
+
+class TestRAGEvalGateAPI(unittest.TestCase):
+
+    def setUp(self):
+        app.dependency_overrides[get_pipeline] = lambda: FakePipeline()
+        self.client = TestClient(app)
+
+    def tearDown(self):
+        app.dependency_overrides.clear()
+
+    def test_health_endpoint(self):
+        response = self.client.get("/health")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"status": "healthy"})
+
+    def test_ask_endpoint_returns_answer_and_citations(self):
+        response = self.client.post(
+            "/ask",
+            json={"question": "What does Docker port publishing do?"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        data = response.json()
+        self.assertIn("Docker maps host ports", data["answer"])
+        self.assertEqual(data["provider"], "test")
+        self.assertTrue(data["citation_validation"]["is_valid"])
+        self.assertEqual(len(data["retrieved_chunks"]), 1)
+
+    def test_ask_rejects_empty_question(self):
+        response = self.client.post(
+            "/ask",
+            json={"question": "   "},
+        )
+
+        self.assertEqual(response.status_code, 422)
+
+    def test_ask_rejects_missing_question(self):
+        response = self.client.post("/ask", json={})
+
+        self.assertEqual(response.status_code, 422)
+
+
+if __name__ == "__main__":
+    unittest.main()
