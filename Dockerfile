@@ -3,8 +3,8 @@ FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    HF_HOME=/home/app/.cache/huggingface \
-    PORT=7860
+    HF_HOME=/home/app/.cache/rag-evalgate \
+    PORT=8000
 
 WORKDIR /app
 
@@ -17,6 +17,9 @@ RUN apt-get update \
 COPY requirements.txt .
 
 RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir \
+       --index-url https://download.pytorch.org/whl/cpu \
+       torch \
     && pip install --no-cache-dir -r requirements.txt
 
 # Create a non-root application user
@@ -28,11 +31,11 @@ COPY --chown=app:app configs/ ./configs/
 COPY --chown=app:app data/processed/ ./data/processed/
 
 # Prepare model cache directory
-RUN mkdir -p /home/app/.cache/huggingface \
+RUN mkdir -p /home/app/.cache/rag-evalgate \
     && chown -R app:app /home/app/.cache
 
 USER app
 
-EXPOSE 7860
+EXPOSE 8000
 
-CMD ["sh", "-c", "uvicorn src.api.app:app --host 0.0.0.0 --port ${PORT:-7860}"]
+CMD ["sh", "-c", "uvicorn src.api.app:app --host 0.0.0.0 --port ${PORT:-8000}"]

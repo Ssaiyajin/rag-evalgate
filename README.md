@@ -1,36 +1,22 @@
----
-title: RAG-EvalGate
-emoji: 📚
-colorFrom: green
-colorTo: blue
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # RAG-EvalGate
 
-[![RAG-EvalGate CI and Evaluation](https://github.com/Ssaiyajin/rag-evalgate/actions/workflows/rag-evaluation.yml/badge.svg?branch=main)](https://github.com/Ssaiyajin/rag-evalgate/actions/workflows/rag-evaluation.yml)
+[![CI and evaluation](https://github.com/Ssaiyajin/rag-evalgate/actions/workflows/rag-evaluation.yml/badge.svg?branch=main)](https://github.com/Ssaiyajin/rag-evalgate/actions/workflows/rag-evaluation.yml)
 
-**A locally runnable Retrieval-Augmented Generation (RAG) system with automated retrieval and answer-quality evaluation gates.**
+RAG-EvalGate is a local Retrieval-Augmented Generation (RAG) application for evaluating document retrieval and generated answers. It indexes Markdown documents with Sentence Transformers and FAISS, exposes a FastAPI question-answering API, and supports Groq-hosted generation with an optional Ollama provider.
 
-RAG-EvalGate is an end-to-end RAG application designed to evaluate retrieval quality, answer coverage, and citation validity. It combines semantic search, FAISS vector retrieval, Groq-hosted LLM generation, automated evaluation, FastAPI, Prometheus, Grafana, and containerized deployment.
-
-The project is designed to be cloned and run locally. It does not require a hosted application deployment.
+The repository also includes retrieval and answer evaluations, Prometheus metrics, and optional Grafana monitoring.
 
 ## Features
 
-- **Document ingestion:** Markdown loading, text cleaning, and paragraph-aware chunking.
-- **Semantic retrieval:** Sentence Transformers embeddings with FAISS cosine-similarity search.
-- **Answer generation:** Groq-hosted LLM through an OpenAI-compatible API, with an optional Ollama adapter.
-- **Source citations:** Generated answers reference retrieved chunks; citation references are structurally validated.
-- **Evaluation:** Hit Rate@K, Mean Reciprocal Rank (MRR), lexical answer coverage, semantic similarity, and citation validity.
-- **Quality gates:** Configurable evaluation thresholds.
-- **API:** FastAPI question-answering and health endpoints.
-- **Monitoring:** Prometheus request counters and latency histograms.
-- **Observability dashboard:** Grafana dashboard with API traffic, latency, and application resource panels.
-- **Containerization:** Docker and Docker Compose, with Podman support and persistent model caching.
-- **CI:** GitHub Actions runs tests, ingestion, embedding generation, and retrieval evaluation.
+- Markdown document ingestion, text cleaning, and paragraph-aware chunking.
+- Semantic search using Sentence Transformers embeddings and FAISS.
+- Answer generation through Groq or the optional Ollama adapter.
+- Retrieved-source citations with structural citation validation.
+- Retrieval and answer-quality evaluation with configurable thresholds.
+- FastAPI question-answering, health, and metrics endpoints.
+- Optional Prometheus and Grafana monitoring.
+- Docker Compose and Podman support with persistent model caching.
+- GitHub Actions tests and evaluation workflow.
 
 ## Architecture
 
@@ -78,33 +64,9 @@ flowchart TB
     end
 ```
 
-## **Application Workflow**
+## Grafana dashboard
 
-```mermaid
-flowchart LR
-    DOC["Markdown Documents"] --> ING["Clean and Chunk Text"]
-    ING --> EMB["Generate Embeddings"]
-    EMB --> FAISS[("FAISS Vector Index")]
-    USER["User Question"] --> API["FastAPI"]
-    API --> RET["Retrieve Top-K Chunks"]
-    FAISS --> RET
-    RET --> PROMPT["Build Context Prompt"]
-    PROMPT --> LLM["Groq Hosted LLM"]
-    LLM --> VALIDATE["Validate Citations"]
-    VALIDATE --> ANSWER["Answer and Sources"]
-    ANSWER --> USER
-
-    API --> METRICS["Prometheus Metrics"]
-    METRICS --> GRAFANA["Grafana Dashboard"]
-
-    DATA["Evaluation Questions"] --> EVAL["Retrieval and Answer Evaluation"]
-    EVAL --> GATES["Quality Thresholds"]
-    GATES --> RESULT["Pass or Fail"]
-```
-
-## **Grafana Observability Dashboard**
-
-RAG-EvalGate includes a Grafana dashboard for monitoring API traffic, request latency, and application resource usage.
+The optional Grafana dashboard visualizes API traffic, latency, and process metrics.
 
 ![RAG-EvalGate Grafana dashboard](./docs/dashboard.png)
 
@@ -120,314 +82,248 @@ Dashboard panels include:
 - Average API latency.
 - Process memory.
 - Process CPU usage.
-Prometheus collects metrics from the FastAPI `/metrics` endpoint. Grafana visualizes the collected data.
 
-## **Technology Stack**
+Prometheus collects metrics from the FastAPI `/metrics` endpoint.
 
-Area | Technologies
+## Technology stack
 
-Language | Python
+| Area | Technologies |
+|---|---|
+| Language | Python |
+| API | FastAPI, Uvicorn |
+| Embeddings | Sentence Transformers |
+| Vector search | FAISS, NumPy |
+| Hosted LLM | Groq API |
+| Optional local LLM | Ollama |
+| Evaluation | Retrieval and answer metrics |
+| Monitoring | Prometheus Client, Prometheus, Grafana |
+| Containers | Docker, Docker Compose, Podman |
+| CI and tests | GitHub Actions, Python `unittest` |
 
-API | FastAPI, Uvicorn
+## Run locally with Docker Compose
 
-Embeddings | Sentence Transformers
+### Prerequisites
 
-Vector search | FAISS, NumPy
-
-LLM | Groq API
-
-Optional local provider | Ollama
-
-Evaluation | Custom retrieval and answer metrics
-
-Monitoring | Prometheus Client, Prometheus
-
-Visualization | Grafana
-
-Containers | Docker, Docker Compose, Podman
-
-CI | GitHub Actions
-
-Testing | Python unittest
-
-## **Run Locally with Docker Compose**
-
-### **Prerequisites**
-
-- Docker Desktop with Docker Compose.
+- Docker with the Compose plugin.
 - A Groq API key for hosted answer generation.
 
-### **1. Clone the repository**
+### Clone and configure
 
-```
+```sh
 git clone https://github.com/Ssaiyajin/rag-evalgate.git
 cd rag-evalgate
+cp .env.example .env
 ```
 
-### **2. Configure the API key**
-Create your local environment file using Windows PowerShell:
+In Windows PowerShell, use:
 
-```
+```powershell
 Copy-Item .env.example .env
 ```
 
-Open `.env` and replace the placeholder with your Groq API key:
+Edit `.env` and set the Groq API key and a unique, strong Grafana password:
 
-```
+```dotenv
 RAG_HOSTED_API_KEY=your_actual_groq_api_key
+GRAFANA_ADMIN_PASSWORD=your_unique_strong_password
 ```
 
-**Keep **`.env`** private.** It is excluded from Git and must never be committed.
+Compose requires `GRAFANA_ADMIN_PASSWORD` even when you do not start the monitoring profile. Keep `.env` private; it is excluded from Git. Never commit API keys or passwords.
 
-### **3. Start the application**
+### Start the application
 
-```
+```sh
 docker compose up -d --build
 ```
 
-Docker builds the application image and starts the API container.
+The first startup downloads the embedding model into a persistent Docker volume. Later runs reuse the cache.
 
-On first startup, Sentence Transformers downloads the embedding model into a persistent Docker volume. Subsequent container runs reuse the cached model.
+### API endpoints
 
-### **4. Access the API**
-
-Endpoint | Purpose
-
-`http://localhost:8000/health` | Health check
-
-`http://localhost:8000/docs` | Interactive API documentation
-
-`http://localhost:8000/ask` | RAG question-answering endpoint
-
-`http://localhost:8000/metrics` | Prometheus metrics
+| Endpoint | Purpose |
+|---|---|
+| `http://localhost:8000/health` | Health check |
+| `http://localhost:8000/docs` | Interactive API documentation |
+| `http://localhost:8000/ask` | Question-answering endpoint |
+| `http://localhost:8000/metrics` | Prometheus metrics |
 
 Example request:
 
-```
+```sh
 curl -X POST http://localhost:8000/ask \
   -H "Content-Type: application/json" \
   -d '{"question": "How does Docker port publishing work?"}'
 ```
 
-The response includes the generated answer, provider, retrieved evidence, and citation-validation results.
+The response contains the answer, selected provider, retrieved chunks, and citation-validation result.
 
-### **5. Start monitoring (optional)**
-Start Prometheus and Grafana alongside the API:
+### Optional monitoring
 
-```
+```sh
 docker compose --profile monitoring up -d
 ```
 
-Configure a strong local Grafana administrator password using `GRAFANA_ADMIN_PASSWORD` in `.env`.
+| Service | URL |
+|---|---|
+| Grafana | `http://localhost:3000` |
+| Prometheus | `http://localhost:9090` |
+| Prometheus targets | `http://localhost:9090/targets` |
 
-Monitoring endpoints:
+Grafana username is `admin`; use the password configured in `.env`. The dashboard and Prometheus datasource are provisioned automatically.
 
-Service | URL
+### Manage the application
 
-Grafana | `http://localhost:3000`
-
-Prometheus | `http://localhost:9090`
-
-Prometheus targets | `http://localhost:9090/targets`
-
-Grafana login:
-
-- Username: `admin`
-- Password: The configured Grafana administrator password.
-The dashboard and Prometheus datasource are automatically provisioned from the repository configuration.
-
-### **6. Manage the application**
-
-```
-# View running services
+```sh
 docker compose ps
-
-# View application logs
 docker compose logs -f
-
-# Stop and remove containers and networks
 docker compose down
-
-# Restart the application
-docker compose up -d
 ```
 
-The named model-cache volume is retained when running `docker compose down`. To remove it as well, use:
+`docker compose down` retains named volumes. To remove cached model and monitoring data as well:
 
-```
+```sh
 docker compose down --volumes
 ```
 
-## **Run Locally with Podman**
-Podman is supported as an alternative container runtime.
+## Run with Podman
 
-### **Prerequisites**
+Podman Compose can be used in place of Docker Compose.
 
-- Podman Desktop installed.
-- A running Podman machine.
-- Podman Compose available.
-On Windows, start the Podman machine if necessary:
+On Windows, start the Podman machine if it is not already running:
 
-```
+```powershell
 podman machine start
 ```
 
-### **Start the application**
-Use the same `.env` file created for Docker. Do not overwrite an existing `.env` containing your API key.
+Use the `.env` file configured above, then start the application:
 
-```
+```sh
 podman compose up -d --build
 ```
 
-Check the containers:
+Check status and health:
 
-```
+```powershell
 podman compose ps
-```
-
-Check application health:
-
-```
 Invoke-RestMethod http://localhost:8000/health
 ```
 
-Open API documentation:
+Open the [API documentation](http://localhost:8000/docs). To start monitoring:
 
-[http://localhost:8000/docs](http://localhost:8000/docs?utm_source=chatgpt.com)
-
-### **Start monitoring**
-
-```
+```sh
 podman compose --profile monitoring up -d
 ```
 
-Monitoring endpoints:
+Monitoring is available at [Grafana](http://localhost:3000) and [Prometheus](http://localhost:9090). Stop the services with:
 
-- Grafana: [http://localhost:3000](http://localhost:3000?utm_source=chatgpt.com)
-- Prometheus: [http://localhost:9090](http://localhost:9090?utm_source=chatgpt.com)
-- Prometheus targets: [http://localhost:9090/targets](http://localhost:9090/targets?utm_source=chatgpt.com)
-Stop the application:
-
-```
+```sh
 podman compose down
 ```
 
-The named model-cache volume is retained when the application is stopped.
+## Evaluation
 
-## **Evaluation**
-The project uses a curated dataset of **36 evaluation questions** across **9 technical documents**.
+The evaluation dataset contains 36 questions covering 9 technical documents.
 
-### **Retrieval metrics**
+### Retrieval metrics
 
-- **Hit Rate@K:** Whether the expected source document appears in the top K retrieved results.
-- **MRR:** Rewards retrieving the expected source document closer to the top of the result list.
-Current retrieval evaluation:
+- **Hit Rate@K:** The fraction of questions for which the expected source is in the top K results.
+- **Mean Reciprocal Rank (MRR):** Rewards ranking the expected source higher in the results.
 
-Metric | Result
+The recorded corpus-specific baseline is:
 
-Evaluation questions | 36
+| Metric | Result |
+|---|---:|
+| Questions | 36 |
+| Hit Rate@5 | 1.0000 |
+| MRR | 0.9861 |
 
-Hit Rate@5 | 1.0000
+Chunk-size experiment:
 
-MRR | 0.9861
+| Chunk size | Chunks | Hit Rate@5 | MRR |
+|---:|---:|---:|---:|
+| 400 characters | 124 | 1.0000 | 0.9861 |
+| 800 characters | 57 | 1.0000 | 0.9861 |
+| 1200 characters | 38 | 1.0000 | 1.0000 |
 
-### **Chunk-size experiment**
+These results apply only to this corpus and dataset; they do not establish performance on other collections.
 
-Chunk size | Chunks generated | Hit Rate@5 | MRR
+### Answer evaluation
 
-400 characters | 124 | 1.0000 | 0.9861
+Answer evaluation uses lexical coverage, embedding similarity, and citation structure. These metrics do not establish factual correctness: lexical or semantic similarity can miss unsupported claims, and citation validation does not test whether a source supports a statement.
 
-800 characters | 57 | 1.0000 | 0.9861
+## Development and testing
 
-1200 characters | 38 | 1.0000 | 1.0000
+Create and activate a virtual environment, then install dependencies. In Windows PowerShell:
 
-These results are specific to the current corpus and evaluation questions. They should not be interpreted as evidence of equivalent performance on arbitrary external datasets.
-
-### **Answer evaluation**
-Generated answers are assessed using:
-
-- Lexical answer coverage against expected facts.
-- Embedding-based semantic similarity.
-- Structural citation validity.
-These are evaluation signals, not proof of factual correctness. Lexical overlap and embedding similarity can fail to detect unsupported claims or subtle contradictions. Citation validation checks whether cited source identifiers exist; it does not prove that a source entails the associated statement.
-
-## **Run Tests and Evaluations Locally**
-Create and activate a Python virtual environment, then install dependencies:
-
-```
+```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
+On macOS or Linux, activate the environment with `source .venv/bin/activate`.
+
 Run the unit tests:
 
-```
+```sh
 python -m unittest discover -s tests -v
 ```
 
-Run ingestion and retrieval evaluation:
+Run ingestion, embedding generation, and evaluations:
 
-```
+```sh
 python -m src.ingest.pipeline
 python -m src.retrieval.embedder
 python -m src.evaluation.evaluate_retrieval
 python -m src.evaluation.evaluate_answers
 ```
 
-Hosted generation evaluation requires `RAG_HOSTED_API_KEY` to be set in the environment:
+Hosted generation evaluation also requires `RAG_HOSTED_API_KEY`:
 
-```
+```sh
 python -m src.evaluation.evaluate_generation
 ```
 
-Evaluation reports are generated under `evals/results/` and are excluded from Git.
+Evaluation reports are written to `evals/results/` and are excluded from Git.
 
-## **Configuration**
+## Configuration
 
-- `configs/generation.json` controls provider selection, generation settings, and citation requirements.
-- `configs/evaluation.json` defines retrieval and generation quality thresholds.
-- `.env` supplies the hosted API key and optional Grafana administrator password at runtime.
-- `prometheus/prometheus.yml` configures Prometheus scraping.
-- `grafana/provisioning/datasources/prometheus.yml` provisions the Prometheus datasource.
-- `grafana/provisioning/dashboards/provider.yml` provisions the Grafana dashboard.
-- `grafana/dashboards/rag-evalgate-overview.json` defines the dashboard panels.
-The local Ollama adapter is optional and disabled by default.
+| File | Purpose |
+|---|---|
+| `configs/generation.json` | Provider selection, generation settings, and citation requirements |
+| `configs/evaluation.json` | Retrieval and answer-quality thresholds |
+| `.env` | Hosted API key and local Grafana administrator password |
+| `prometheus/prometheus.yml` | Prometheus scrape configuration |
+| `grafana/provisioning/datasources/prometheus.yml` | Grafana Prometheus datasource |
+| `grafana/provisioning/dashboards/provider.yml` | Dashboard provisioning |
+| `grafana/dashboards/rag-evalgate-overview.json` | Grafana dashboard definition |
 
-## **CI Pipeline**
-GitHub Actions runs the automated test suite and retrieval evaluation on repository changes.
+The Ollama adapter is optional and disabled by default.
 
-The CI workflow includes:
+## Security and privacy
 
-1. Dependency installation.
-2. Unit tests.
-3. Document ingestion.
-4. Embedding generation.
-5. Retrieval evaluation and threshold enforcement.
-6. Lexical answer-coverage evaluation.
-7. Evaluation report upload as a workflow artifact.
-Hosted generation evaluation is not part of CI because it requires an external API key and consumes hosted inference quota.
+- Compose publishes the API, Prometheus, and Grafana ports on `127.0.0.1` only.
+- The API and Prometheus metrics endpoint do not provide authentication. This configuration is for local development; do not expose the services directly to the internet or an untrusted network.
+- Set a unique, strong `GRAFANA_ADMIN_PASSWORD` in `.env` before starting Compose; there is no default Grafana password. Never commit `.env` or send API keys in issue reports.
+- With hosted generation enabled, prompts and retrieved document context are sent to Groq. Do not use confidential documents unless that data handling is approved for your use case.
 
-## **Limitations**
+For a public deployment, add an authenticated access layer, TLS, network restrictions, rate limiting, and managed secret storage before exposing the API or monitoring endpoints.
 
-- The evaluation corpus contains only nine curated technical documents and 36 questions.
-- Retrieval relevance is evaluated at the source-document level.
-- Answer coverage is primarily lexical and does not establish factual correctness.
-- Semantic similarity is an approximate signal, not a factuality metric.
-- Citation validation checks reference structure rather than semantic entailment.
-- Hosted answer generation requires an internet connection and a valid Groq API key.
-- The embedding model runs locally on CPU by default.
+## CI
 
-## **Future Improvements**
+The GitHub Actions workflow runs on pushes, pull requests, and manual dispatch. It installs dependencies, runs the unit tests, ingests documents, generates embeddings, enforces retrieval thresholds, evaluates lexical answer coverage, and uploads evaluation reports.
 
-- Expand and diversify the evaluation dataset.
-- Add stronger answer faithfulness and factual-consistency evaluation.
-- Evaluate retrieval across additional embedding models and vector indexes.
-- Improve chunking and retrieval strategies.
-- Add more comprehensive performance and load testing.
-- Improve local LLM configuration and provider fallback testing.
+Hosted generation evaluation is not run in CI because it requires an API key and uses hosted inference.
 
-## **Author**
-**Nihar Sawant** — DevOps & Software Engineer, interested in automation, cloud, and machine learning.
+## Limitations
 
-GitHub: [Ssaiyajin](https://github.com/Ssaiyajin?utm_source=chatgpt.com)
+- The evaluation corpus consists of 9 technical documents and 36 questions; results may not generalize to other datasets.
+- Retrieval relevance is measured at the source-document level.
+- Lexical coverage and embedding similarity do not establish factual correctness.
+- Citation validation checks reference structure, not whether the source entails the answer.
+- Hosted generation requires an internet connection and a valid Groq API key.
+- Embeddings run locally on CPU by default.
+
+## Maintainer
+
+[Nihar Sawant on GitHub](https://github.com/Ssaiyajin)
