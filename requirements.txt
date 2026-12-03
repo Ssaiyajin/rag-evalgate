@@ -1,0 +1,8 @@
+sentence-transformers
+numpy
+nltk
+faiss-cpu
+fastapi
+uvicorn[standard]
+httpx
+prometheus-client
