@@ -1,6 +1,6 @@
 # RAG-EvalGate
 
-[![CI and evaluation](https://github.com/Ssaiyajin/rag-evalgate/actions/workflows/rag-evaluation.yml/badge.svg?branch=main)](https://github.com/Ssaiyajin/rag-evalgate/actions/workflows/rag-evaluation.yml)
+[![CI and evaluation](https://github.com/Ssaiyajin/rag-evalgate/actions/workflows/rag-evaluation.yml/badge.svg?branch=dev)](https://github.com/Ssaiyajin/rag-evalgate/actions/workflows/rag-evaluation.yml)
 
 RAG-EvalGate is a local Retrieval-Augmented Generation (RAG) application for evaluating document retrieval and generated answers. It indexes Markdown documents with Sentence Transformers and FAISS, exposes a FastAPI question-answering API, and supports Groq-hosted generation with an optional Ollama provider.
 
